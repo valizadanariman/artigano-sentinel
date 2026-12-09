@@ -1,4 +1,4 @@
-import argparse, json, os, secrets, sys, webbrowser, threading, html, sqlite3
+import argparse, json, os, secrets, sys, webbrowser, threading, html, sqlite3, urllib.request, subprocess
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
@@ -93,13 +93,59 @@ def make_server(store,port=0):
                 else: self.send(500,{'error':'Local workspace error'})
     srv=ThreadingHTTPServer(('127.0.0.1',port),Handler); srv.daemon_threads=True; return srv,token
 
+def run_desktop(srv,url):
+    try:
+        import webview
+    except ImportError as e:
+        raise RuntimeError('The desktop window requires PyWebView. Install the project requirements.') from e
+    webview.create_window('Artigano Sentinel',url,width=1280,height=850,min_size=(720,560))
+    server_thread=threading.Thread(target=srv.serve_forever,daemon=True)
+    server_thread.start()
+    try:
+        with urllib.request.urlopen(url,timeout=10) as response:
+            if response.status!=200: raise RuntimeError(f'Local app server returned HTTP {response.status}')
+        webview.start()
+    finally:
+        if server_thread.is_alive(): srv.shutdown()
+        server_thread.join()
+
 def main():
-    a=argparse.ArgumentParser(description='Artigano Sentinel local SOC workspace'); a.add_argument('--port',type=int,default=0); a.add_argument('--db',type=Path,default=None); a.add_argument('--no-browser',action='store_true'); args=a.parse_args()
-    path=args.db or data_path(); path.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
+    a=argparse.ArgumentParser(description='Artigano Sentinel local SOC workspace')
+    a.add_argument('--port',type=int,default=0)
+    a.add_argument('--db',type=Path,default=None)
+    ui=a.add_mutually_exclusive_group()
+    ui.add_argument('--browser',action='store_true',help='Open the UI in the default browser')
+    ui.add_argument('--no-browser',action='store_true',help='Run the local service without a UI')
+    args=a.parse_args()
+    path=args.db or data_path()
+    path.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
     if os.name!='nt' and not path.exists():
-        fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600); os.close(fd)
-    store=Store(str(path),BUILTINS); srv,_=make_server(store,args.port); url=f'http://127.0.0.1:{srv.server_port}/'; print(f'Artigano Sentinel: {url}\nWorkspace: {path}\nUse Settings > Shut down or Ctrl+C to exit.',flush=True)
-    if not args.no_browser: webbrowser.open(url)
-    try: srv.serve_forever()
+        fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
+        os.close(fd)
+    store=Store(str(path),BUILTINS)
+    srv,_=make_server(store,args.port)
+    url=f'http://127.0.0.1:{srv.server_port}/'
+    if sys.stdout is not None:
+        print(f'Artigano Sentinel: {url}\nWorkspace: {path}\nClose the app window to stop the service.',flush=True)
+    try:
+        if args.browser:
+            webbrowser.open(url)
+            srv.serve_forever()
+        elif args.no_browser:
+            srv.serve_forever()
+        else:
+            try:
+                run_desktop(srv,url)
+            except Exception as e:
+                if os.name=='nt':
+                    import ctypes
+                    ctypes.windll.user32.MessageBoxW(None,str(e),'Artigano Sentinel',0x10)
+                elif sys.stderr is None and sys.platform=='darwin':
+                    message=str(e).replace('\\','\\\\').replace('"','\\"')
+                    script=f'display dialog "{message}" buttons {{"OK"}} default button "OK" with title "Artigano Sentinel" with icon stop'
+                    subprocess.run(['osascript','-e',script],check=False)
+                raise
     except KeyboardInterrupt: pass
-    finally: srv.server_close(); store.db.close()
+    finally:
+        srv.server_close()
+        store.db.close()

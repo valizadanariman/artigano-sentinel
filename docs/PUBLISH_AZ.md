@@ -1,69 +1,55 @@
-# Artigano Sentinel v1.0.0 — GitHub yayımlama təlimatı
+# Artigano Sentinel v1.0.1 — masaüstü tətbiqi yeniləməsi
 
-## 1. Lokal yoxlama
+v1.0.1 mövcud HTML/CSS/JS interfeysini brauzer əvəzinə ayrıca PyWebView pəncərəsində açır. v1.0.0 buraxılışı dəyişdirilmir.
 
-ZIP-i çıxart, `artigano-sentinel` qovluğunu VS Code-da aç. Python 3.10+, Git və müasir brauzer quraşdır. Windows-da `python` əvəzinə `py -3` işlədə bilərsən.
+## 1. Lokal quraşdırma və yoxlama
+
+Python 3.10+ quraşdır. Windows-da Microsoft Edge WebView2 Runtime, Linux-da GTK 3 və WebKit2GTK 4.1 lazımdır; macOS sistem WebKit-indən istifadə edir. Linux-da PyGObject qurmaq üçün əvvəlcə distributivinizə uyğun GTK/WebKit inkişaf paketlərini quraşdırın. Debian/Ubuntu üçün:
 
 ```bash
-python -m pip install -r requirements.txt
+sudo apt install build-essential libcairo2-dev libgirepository-2.0-dev libgtk-3-dev gir1.2-gtk-3.0 gir1.2-webkit2-4.1 pkg-config python3-dev
+```
+
+Layihənin əsas qovluğunda terminal aç:
+
+```bash
+python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python launcher.py
 ```
 
-Overview → Load synthetic demo: təmiz bazada 216 hadisə və 33 detection. Events-də `Failed password` axtar, Detections-də qeyd əlavə et, Incident yarat, Reports-dan JSON/HTML ixrac et. Settings → Shut down engine ilə bağla.
+`python launcher.py` ayrıca tətbiq pəncərəsi açır. Brauzerdə açmaq üçün `python launcher.py --browser` istifadə et. Test rejimi üçün `python launcher.py --no-browser` var. Tətbiqdə **Load synthetic demo** seç: 216 sintetik hadisə və 33 uyğunluq gözlənilir. Pəncərəni bağla və ya **Settings → Shut down engine** seç.
 
-## 2. GitHub Desktop ilə repository
-
-1. https://desktop.github.com/ və https://git-scm.com/downloads quraşdır. GitHub Desktop-da hesabına daxil ol.
-2. VS Code terminalında `git init -b main` yaz. GitHub Desktop → File → Add Local Repository → `artigano-sentinel` qovluğunu seç.
-3. Changes bölməsində `.github`, README, LICENSE, `sentinel`, `samples`, `docs`, `tests`, `scripts` və `assets` olduğunu yoxla. Real log, `.db`, `.sqlite3`, `.env` və şəxsi məlumat paylaşma. `.gitignore` onları istisna etməyə kömək edir, amma commit-dən əvvəl hər şeyi yoxla.
-4. Summary: `feat: initial public release of Artigano Sentinel`
-5. Description: `Introduce a local SOC workspace with event ingestion, detection rules, incident triage, reports and cross-platform build workflows.`
-6. Commit to main → Publish repository. Name: `artigano-sentinel`. Description: `Offline-first SOC investigation workspace with log analysis, detection engineering and incident management.` Public etmək üçün Keep this code private işarəsini çıxart. Publish repository düyməsini bas.
-
-## 3. GitHub About
-
-Repo ana səhifəsində About yanında dişli işarəsi. Description daxil et. Topics: `artigano`, `cybersecurity`, `soc`, `siem`, `log-analysis`, `sigma`, `mitre-attack`, `digital-forensics`, `incident-response`, `python`, `open-source`, `cross-platform`.
-
-README, lisenziya və preview avtomatik görünür. Bu proqram backend tələb edir: GitHub Pages statik hostinqi ilə tam işləməz. Lokal launcher istifadə olunur.
-
-## 4. CI
-
-Actions → CI → son run. Engine matrix və browser job hamısı yaşıl olmalıdır. Browser test bu mühitdə localhost siyasəti səbəbindən tamamlanmayıb; GitHub-da yoxla. Xəta olarsa job logunu aç və səbəbi düzəlt. Tag yaratmağa tələsmə.
-
-## 5. İlk release
-
-CI uğurla bitdikdən sonra terminalda:
-
-```bash
-git tag -a v1.0.0 -m "Artigano Sentinel v1.0.0"
-git push origin v1.0.0
-```
-
-Actions → Release portable builds. Beş runner-da test, PyInstaller kompilyasiyası və paket smoke testləri işə düşür. Hamısı keçərsə, `publish` job-u `gh release create` ilə avtomatik release yaradacaq. Repozitoriyada Actions icazəli olmalıdır. `publish` job-u `contents: write` istifadə edir. Əl ilə eyni tag üçün release yaratma, yoxsa avtomatik create toqquşa bilər. Uğursuz run-u Actions-dan yenidən işə sal.
-
-Gözlənilən asset-lər:
-
-- `ArtiganoSentinel-1.0.0-windows-x64.exe`
-- `ArtiganoSentinel-1.0.0-linux-x64.tar.gz`
-- `ArtiganoSentinel-1.0.0-linux-arm64.tar.gz`
-- `ArtiganoSentinel-1.0.0-macos-x64.zip`
-- `ArtiganoSentinel-1.0.0-macos-arm64.zip`
-- `SHA256SUMS.txt`
-- GitHub-un avtomatik source code arxivləri.
-
-Real binary fayllar yalnız Actions uğurla tamamlanandan sonra yaranır. Heç bir hazır EXE bu mənbə paketində yoxdur. Linux binary bütün distrolarda işləməyə bilər; macOS və Windows binary imzalanmayıb. OS təhlükəsizlik qorumasını söndürmə; lazım olduqda mənbədən işə sal.
-
-## 6. Lokal EXE build (Windows)
+Windows-da yerli EXE yaratmaq və yoxlamaq:
 
 ```powershell
-python -m pip install -r requirements-build.txt
 python scripts/build.py
 python scripts/smoke_binary.py
 ```
 
-`release` qovluğunda cari platforma asset-i yaranacaq. Başqa OS üçün həmin OS-də build et; cross-compile deyil.
+EXE tətbiq pəncərəsi kimi açılır; konsol pəncərəsi göstərilmir. Windows-da WebView2 Runtime tapılmasa, xəta pəncərəsi görünəcək. `release` qovluğundakı EXE-ni yoxla; real log əvəzinə sintetik demo istifadə et.
 
-## 7. Sonrakı versiya
+## 2. GitHub Desktop ilə yeniləmə
 
-`sentinel/__init__.py`, `scripts/build.py`, UI versiya yazıları, README, CHANGELOG və release notes fayllarını yeni versiyaya uyğunlaşdır. Commit → Push origin → CI → yeni tag (`v1.0.1` və s.). Artıq yayımlanmış tag-ı dəyişmə.
+1. `artigano-sentinel` lokal repository-sini GitHub Desktop-da aç.
+2. Changes bölməsində dəyişiklikləri nəzərdən keçir. `.db`, `.sqlite3`, `.env`, şəxsi məlumat və real log fayllarını əlavə etmə.
+3. Commit mesajı: `feat: open Sentinel in a native desktop window`
+4. **Commit to main**, sonra **Push origin** seç.
+5. GitHub repository-də **Actions → CI** bölməsində Linux, Windows, macOS və brauzer testlərinin hamısının uğurla bitməsini gözlə.
+
+## 3. v1.0.1 buraxılışı
+
+`main` CI yaşıl olduqdan sonra GitHub Desktop-da **Repository → Create Tag** ilə `v1.0.1` tag-i yarat və origin-ə push et. v1.0.0 tag-ini dəyişmə və silmə. **Actions → Release portable builds** beş platforma hədəfində build və paket testləri aparır; hamısı keçdikdən sonra workflow asset-ləri və SHA256SUMS faylını avtomatik buraxır.
+
+Gözlənilən asset-lər:
+
+- `ArtiganoSentinel-1.0.1-windows-x64.exe`
+- `ArtiganoSentinel-1.0.1-linux-x64.tar.gz`
+- `ArtiganoSentinel-1.0.1-linux-arm64.tar.gz`
+- `ArtiganoSentinel-1.0.1-macos-x64.zip` — `ArtiganoSentinel.app` bundle
+- `ArtiganoSentinel-1.0.1-macos-arm64.zip` — `ArtiganoSentinel.app` bundle
+- `SHA256SUMS.txt`
+
+## 4. Platform məhdudiyyətləri
+
+Windows buraxılışı imzalanmayıb və WebView2 Runtime tələb edir. macOS tətbiqi imzalanmayıb/notarizasiya edilməyib. Linux paketi GTK 3 və WebKit2GTK 4.1 sistem kitabxanalarına bağlıdır; Ubuntu-da qurulan binary köhnə distributivlərdə və musl əsaslı sistemlərdə işləməyə bilər. Sistem təhlükəsizlik qorumasını söndürmə. Binary bloklanarsa, layihəni mənbədən işə sal.

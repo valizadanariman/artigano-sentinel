@@ -1,1 +1,3 @@
 PyYAML>=6.0.2,<7
+pywebview>=6.2.1,<7; sys_platform != "linux"
+pywebview[gtk]>=6.2.1,<7; sys_platform == "linux"

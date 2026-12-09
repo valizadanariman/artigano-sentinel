@@ -1,8 +1,12 @@
 """Verify the packaged launcher really serves the web assets and demo."""
-import json,os,pathlib,subprocess,tempfile,time,urllib.request,re,socket
+import json,os,pathlib,subprocess,tempfile,time,urllib.request,re,socket,sys
 with tempfile.TemporaryDirectory() as t:
     with socket.socket() as s:s.bind(('127.0.0.1',0));port=s.getsockname()[1]
-    path=pathlib.Path('dist')/('ArtiganoSentinel.exe' if os.name=='nt' else 'ArtiganoSentinel'); p=subprocess.Popen([str(path.resolve()),'--no-browser','--db',str(pathlib.Path(t)/'test.db'),'--port',str(port)])
+    if sys.platform=='darwin':
+        path=pathlib.Path('dist')/'ArtiganoSentinel.app'/'Contents'/'MacOS'/'ArtiganoSentinel'
+    else:
+        path=pathlib.Path('dist')/('ArtiganoSentinel.exe' if os.name=='nt' else 'ArtiganoSentinel')
+    p=subprocess.Popen([str(path.resolve()),'--no-browser','--db',str(pathlib.Path(t)/'test.db'),'--port',str(port)])
     url=f'http://127.0.0.1:{port}'; token=None
     try:
         for i in range(90):

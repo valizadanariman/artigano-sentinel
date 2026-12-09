@@ -2,7 +2,7 @@
   <img src="assets/icon.png" width="112" alt="Artigano Sentinel logo" />
   <h1>Artigano Sentinel</h1>
   <p><strong>Local security operations. Clear evidence. Better investigations.</strong></p>
-  <p><a href="https://github.com/valizadanariman/artigano-sentinel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/valizadanariman/artigano-sentinel/actions/workflows/ci.yml/badge.svg?branch=main"></a> <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-8b5cf6"> <img alt="MIT" src="https://img.shields.io/badge/license-MIT-emerald"> <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-blue"></p>
+  <p><a href="https://github.com/valizadanariman/artigano-sentinel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/valizadanariman/artigano-sentinel/actions/workflows/ci.yml/badge.svg?branch=main"></a> <img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-8b5cf6"> <img alt="MIT" src="https://img.shields.io/badge/license-MIT-emerald"> <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-blue"></p>
 </div>
 
 Sentinel is an offline-first, single-analyst security event analysis workspace for learning, authorized investigations and small local datasets. It imports actual log exports, applies deterministic detection rules, and lets analysts search evidence, triage alerts and manage incidents. It is **not** an enterprise SIEM, an endpoint agent, or an automated incident response system.
@@ -24,27 +24,27 @@ Sentinel is an offline-first, single-analyst security event analysis workspace f
 
 ## Quick start
 
-Python 3.10+ and a modern local browser are required for source mode. PyYAML is optional for JSON-only use; install it for YAML rule import. All runtime web assets are bundled.
+Python 3.10+ and a supported desktop WebView are required for source mode. Windows uses Microsoft Edge WebView2 Runtime, macOS uses the system WebKit, and Linux requires GTK 3 plus WebKit2GTK 4.1 system libraries. PyYAML is optional for JSON-only use; install it for YAML rule import. The HTML/CSS/JS interface is hosted in a native desktop window.
 
 ```bash
 python -m pip install -r requirements.txt
 python launcher.py
 ```
 
-On Windows use `py -3 launcher.py` if `python` is unavailable. On Linux/macOS use `python3` if needed. The launcher opens a local browser tab and prints the local URL. Click **Load synthetic demo** to explore without real logs. Stop the engine in **Settings → Shut down engine**, or press Ctrl+C in the terminal. Closing the browser does not stop the service.
+On Windows use `py -3 launcher.py` if `python` is unavailable. On Linux/macOS use `python3` if needed. The launcher opens the app in its own desktop window by default. Click **Load synthetic demo** to explore without real logs. Stop the engine in **Settings → Shut down engine** or close the app window. Use `python launcher.py --browser` to explicitly open the UI in your default browser.
 
 See [Quick start](docs/QUICKSTART.md), [Log ingestion](docs/LOG_SOURCES.md), [Rule syntax](docs/RULES.md), [Architecture](docs/ARCHITECTURE.md) and [Publishing in Azerbaijani](docs/PUBLISH_AZ.md).
 
 ## Platforms
 
-| Platform | Source | v1.0.0 portable asset |
+| Platform | Source | v1.0.1 portable asset |
 |---|---|---|
-| Windows x64 | Python | [EXE](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.0/ArtiganoSentinel-1.0.0-windows-x64.exe) |
-| Linux x64 / ARM64 | Python | [x64 tar.gz](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.0/ArtiganoSentinel-1.0.0-linux-x64.tar.gz) · [ARM64 tar.gz](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.0/ArtiganoSentinel-1.0.0-linux-arm64.tar.gz) |
-| macOS Intel / Apple Silicon | Python | [Intel ZIP](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.0/ArtiganoSentinel-1.0.0-macos-x64.zip) · [Apple Silicon ZIP](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.0/ArtiganoSentinel-1.0.0-macos-arm64.zip) |
+| Windows x64 | Python | [EXE](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.1/ArtiganoSentinel-1.0.1-windows-x64.exe) |
+| Linux x64 / ARM64 | Python | [x64 tar.gz](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.1/ArtiganoSentinel-1.0.1-linux-x64.tar.gz) · [ARM64 tar.gz](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.1/ArtiganoSentinel-1.0.1-linux-arm64.tar.gz) |
+| macOS Intel / Apple Silicon | Python | [Intel ZIP](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.1/ArtiganoSentinel-1.0.1-macos-x64.zip) · [Apple Silicon ZIP](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.1/ArtiganoSentinel-1.0.1-macos-arm64.zip) |
 | Android, iOS, iPadOS | Not officially supported | No native mobile release |
 
-The [v1.0.0 release](https://github.com/valizadanariman/artigano-sentinel/releases/tag/v1.0.0) includes portable launchers for five GitHub-hosted OS/architecture targets. No native mobile build, code signing or macOS notarization is included. Linux binaries built on Ubuntu may not run on older distributions or musl-based systems; use source mode. The UI is browser-based, not a native desktop GUI. It does not need an external web server or Internet once dependencies are installed.
+The [v1.0.1 release](https://github.com/valizadanariman/artigano-sentinel/releases/tag/v1.0.1) includes the desktop-window update for five GitHub-hosted OS/architecture targets. The UI runs in a native WebView window; the rendering layer is still HTML/CSS/JS. Windows needs WebView2 Runtime, and Linux needs GTK 3 and WebKit2GTK 4.1 runtime libraries. No native mobile build, code signing or macOS notarization is included. Linux binaries built on Ubuntu may not run on older distributions or musl-based systems; install the listed WebView libraries or use source mode.
 
 ## Detection rules
 
@@ -78,7 +78,7 @@ python scripts/build.py
 python scripts/smoke_binary.py
 ```
 
-On Linux, Playwright may need `python -m playwright install --with-deps chromium`. All 16 engine/API tests and the live Chromium UI smoke test passed locally on Windows 10 / Python 3.12. GitHub CI passed on Linux, Windows and macOS; all five tagged release builds and packaged smoke tests passed before v1.0.0 was published. OS-specific log exports remain unverified on native hosts.
+On Linux, Playwright may need `python -m playwright install --with-deps chromium`. The v1.0.1 workflow runs engine/API and desktop lifecycle tests, the Chromium UI smoke test, and packaged service smoke tests on the supported build matrix. Release assets are published only after all five platform build and smoke jobs pass. OS-specific log exports remain unverified on native hosts.
 
 ## Safety and privacy
 
