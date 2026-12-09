@@ -1,0 +1,703 @@
+[
+  {
+    "timestamp": "2026-11-27T08:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 1
+  },
+  {
+    "timestamp": "2026-11-27T11:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 2,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-11-27T14:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 3
+  },
+  {
+    "timestamp": "2026-11-27T17:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 4
+  },
+  {
+    "timestamp": "2026-11-27T20:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 5,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-11-27T23:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 6
+  },
+  {
+    "timestamp": "2026-11-28T02:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 7
+  },
+  {
+    "timestamp": "2026-11-28T05:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 8,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-11-28T08:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 9
+  },
+  {
+    "timestamp": "2026-11-28T11:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 10
+  },
+  {
+    "timestamp": "2026-11-28T14:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 11,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-11-28T17:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 12
+  },
+  {
+    "timestamp": "2026-11-28T20:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 13
+  },
+  {
+    "timestamp": "2026-11-28T23:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 14,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-11-29T02:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 15
+  },
+  {
+    "timestamp": "2026-11-29T05:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 16
+  },
+  {
+    "timestamp": "2026-11-29T08:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 17,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-11-29T11:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 18
+  },
+  {
+    "timestamp": "2026-11-29T14:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 19
+  },
+  {
+    "timestamp": "2026-11-29T17:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 20,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-11-29T20:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 21
+  },
+  {
+    "timestamp": "2026-11-29T23:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 22
+  },
+  {
+    "timestamp": "2026-11-30T02:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 23,
+    "CommandLine": "powershell.exe -EncodedCommand DEMO_ONLY"
+  },
+  {
+    "timestamp": "2026-11-30T05:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 24
+  },
+  {
+    "timestamp": "2026-11-30T08:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 25
+  },
+  {
+    "timestamp": "2026-11-30T11:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 26,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-11-30T14:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 27
+  },
+  {
+    "timestamp": "2026-11-30T17:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4625,
+    "Message": "Failed sign-in",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 28
+  },
+  {
+    "timestamp": "2026-11-30T20:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 29,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-11-30T23:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 30
+  },
+  {
+    "timestamp": "2026-12-01T02:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 31
+  },
+  {
+    "timestamp": "2026-12-01T05:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 32,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-01T08:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 33
+  },
+  {
+    "timestamp": "2026-12-01T11:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 34
+  },
+  {
+    "timestamp": "2026-12-01T14:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 35,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-01T17:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 36
+  },
+  {
+    "timestamp": "2026-12-01T20:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 37,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-01T23:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 38,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-02T02:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 39
+  },
+  {
+    "timestamp": "2026-12-02T05:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 40
+  },
+  {
+    "timestamp": "2026-12-02T08:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 41,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-02T11:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 42
+  },
+  {
+    "timestamp": "2026-12-02T14:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 43
+  },
+  {
+    "timestamp": "2026-12-02T17:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 44,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-02T20:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 45
+  },
+  {
+    "timestamp": "2026-12-02T23:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 7045,
+    "Message": "Service installed",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 46
+  },
+  {
+    "timestamp": "2026-12-03T02:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 47,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-03T05:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 48
+  },
+  {
+    "timestamp": "2026-12-03T08:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 49
+  },
+  {
+    "timestamp": "2026-12-03T11:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 50,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-03T14:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 51
+  },
+  {
+    "timestamp": "2026-12-03T17:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 52
+  },
+  {
+    "timestamp": "2026-12-03T20:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 53,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-03T23:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 54
+  },
+  {
+    "timestamp": "2026-12-04T02:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4720,
+    "Message": "Local user created",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 55
+  },
+  {
+    "timestamp": "2026-12-04T05:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 56,
+    "CommandLine": "powershell.exe -EncodedCommand DEMO_ONLY"
+  },
+  {
+    "timestamp": "2026-12-04T08:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 57
+  },
+  {
+    "timestamp": "2026-12-04T11:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 58
+  },
+  {
+    "timestamp": "2026-12-04T14:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 59,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-04T17:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 60
+  },
+  {
+    "timestamp": "2026-12-04T20:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 61
+  },
+  {
+    "timestamp": "2026-12-04T23:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 62,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-05T02:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 63
+  },
+  {
+    "timestamp": "2026-12-05T05:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 1102,
+    "Message": "Audit log cleared",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 64
+  },
+  {
+    "timestamp": "2026-12-05T08:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 65,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-05T11:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 66
+  },
+  {
+    "timestamp": "2026-12-05T14:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 67
+  },
+  {
+    "timestamp": "2026-12-05T17:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 68,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-05T20:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 69
+  },
+  {
+    "timestamp": "2026-12-05T23:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 70
+  },
+  {
+    "timestamp": "2026-12-06T02:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 71,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-06T05:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 72
+  },
+  {
+    "timestamp": "2026-12-06T08:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 73
+  },
+  {
+    "timestamp": "2026-12-06T11:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 74,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-06T14:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 75
+  },
+  {
+    "timestamp": "2026-12-06T17:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 76
+  },
+  {
+    "timestamp": "2026-12-06T20:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 77,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-06T23:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 78
+  },
+  {
+    "timestamp": "2026-12-07T02:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 79
+  },
+  {
+    "timestamp": "2026-12-07T05:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.14",
+    "RecordId": 80,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-07T08:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.10",
+    "RecordId": 81
+  },
+  {
+    "timestamp": "2026-12-07T11:00:00+00:00",
+    "Computer": "LAB-WS01",
+    "EventID": 4624,
+    "Message": "Successful sign-in",
+    "IpAddress": "192.0.2.11",
+    "RecordId": 82
+  },
+  {
+    "timestamp": "2026-12-07T14:00:00+00:00",
+    "Computer": "LAB-DC01",
+    "EventID": 4688,
+    "Message": "Process started",
+    "IpAddress": "192.0.2.12",
+    "RecordId": 83,
+    "CommandLine": "notepad.exe"
+  },
+  {
+    "timestamp": "2026-12-07T17:00:00+00:00",
+    "Computer": "LAB-WS02",
+    "EventID": 4634,
+    "Message": "Session ended",
+    "IpAddress": "192.0.2.13",
+    "RecordId": 84
+  }
+]

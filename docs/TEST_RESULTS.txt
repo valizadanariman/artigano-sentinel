@@ -1,0 +1,21 @@
+test_api_end_to_end (test_engine.ApiTests.test_api_end_to_end) ... ok
+test_security (test_engine.ApiTests.test_security) ... ok
+test_csv (test_engine.EngineTests.test_csv) ... ok
+test_demo (test_engine.EngineTests.test_demo) ... ok
+test_hunt_literal (test_engine.EngineTests.test_hunt_literal) ... ok
+test_json_lines_reject (test_engine.EngineTests.test_json_lines_reject) ... ok
+test_persistence (test_engine.EngineTests.test_persistence) ... ok
+test_reject_unsupported (test_engine.EngineTests.test_reject_unsupported) ... ok
+test_rescan_and_toggle (test_engine.EngineTests.test_rescan_and_toggle) ... ok
+test_rule_condition (test_engine.EngineTests.test_rule_condition) ... ok
+test_syslog (test_engine.EngineTests.test_syslog) ... ok
+test_triage_incident_report_reset (test_engine.EngineTests.test_triage_incident_report_reset) ... ok
+test_windows_detection_and_dedupe (test_engine.EngineTests.test_windows_detection_and_dedupe) ... ok
+test_windows_xml (test_engine.EngineTests.test_windows_xml) ... ok
+test_yaml (test_engine.EngineTests.test_yaml) ... ok
+test_zeek (test_engine.EngineTests.test_zeek) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.152s
+
+OK

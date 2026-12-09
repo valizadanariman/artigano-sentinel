@@ -1,0 +1,45 @@
+:root {
+  font-size: 16px;
+}
+
+.brand small,
+.workspace small,
+.nav-label,
+.sidebar-bottom > small,
+.local-pill,
+.eyebrow,
+.metric small,
+.card-head small,
+.small {
+  font-size: 12px;
+}
+
+.crumb,
+.metric-label,
+.severity-row,
+.local,
+.status,
+.pager,
+label,
+.source-line,
+.timeline-item,
+footer {
+  font-size: 14px;
+}
+
+th {
+  font-size: 12px;
+}
+
+.mono {
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .crumb,
+  .header-actions button,
+  .nav-btn,
+  .page-head .primary {
+    font-size: 12px;
+  }
+}
