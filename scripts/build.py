@@ -13,7 +13,7 @@ out=ROOT/'release'; out.mkdir(exist_ok=True)
 # Collect installed distribution notices and Python runtime license where available.
 notice=ROOT/'build'/'release-notices'; notice.mkdir(parents=True,exist_ok=True)
 for n in ('LICENSE','THIRD_PARTY.md'): shutil.copy2(ROOT/n,notice/n)
-for distname in ('PyYAML','pywebview','bottle','proxy-tools','pythonnet','pyobjc-core','pyobjc-framework-Cocoa','pyobjc-framework-Quartz','pyobjc-framework-WebKit','pyobjc-framework-Security','pyobjc-framework-UniformTypeIdentifiers','PyGObject','PyGObject-stubs','pycairo','pyinstaller','altgraph','packaging','pyinstaller-hooks-contrib','pefile','pywin32-ctypes','macholib'):
+for distname in ('PyYAML','pywebview','bottle','proxy-tools','pythonnet','pyobjc-core','pyobjc-framework-Cocoa','pyobjc-framework-Quartz','pyobjc-framework-WebKit','pyobjc-framework-Security','pyobjc-framework-UniformTypeIdentifiers','PyGObject','pycairo','pyinstaller','altgraph','packaging','pyinstaller-hooks-contrib','pefile','pywin32-ctypes','macholib'):
     try: dist=importlib.metadata.distribution(distname)
     except importlib.metadata.PackageNotFoundError: continue
     for f in dist.files or []:
