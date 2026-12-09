@@ -2,7 +2,7 @@
   <img src="assets/icon.png" width="112" alt="Artigano Sentinel logo" />
   <h1>Artigano Sentinel</h1>
   <p><strong>Local security operations. Clear evidence. Better investigations.</strong></p>
-  <p><img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-8b5cf6"> <img alt="MIT" src="https://img.shields.io/badge/license-MIT-emerald"> <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-blue"></p>
+  <p><a href="https://github.com/valizadanariman/artigano-sentinel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/valizadanariman/artigano-sentinel/actions/workflows/ci.yml/badge.svg?branch=main"></a> <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-8b5cf6"> <img alt="MIT" src="https://img.shields.io/badge/license-MIT-emerald"> <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-blue"></p>
 </div>
 
 Sentinel is an offline-first, single-analyst security event analysis workspace for learning, authorized investigations and small local datasets. It imports actual log exports, applies deterministic detection rules, and lets analysts search evidence, triage alerts and manage incidents. It is **not** an enterprise SIEM, an endpoint agent, or an automated incident response system.
@@ -37,14 +37,14 @@ See [Quick start](docs/QUICKSTART.md), [Log ingestion](docs/LOG_SOURCES.md), [Ru
 
 ## Platforms
 
-| Platform | Source | Planned portable release |
+| Platform | Source | v1.0.0 portable asset |
 |---|---|---|
-| Windows x64 | Python | EXE |
-| Linux x64 / ARM64 | Python | tar.gz (glibc-based) |
-| macOS Intel / Apple Silicon | Python | ZIP (command-line launcher) |
+| Windows x64 | Python | [EXE](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.0/ArtiganoSentinel-1.0.0-windows-x64.exe) |
+| Linux x64 / ARM64 | Python | [x64 tar.gz](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.0/ArtiganoSentinel-1.0.0-linux-x64.tar.gz) · [ARM64 tar.gz](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.0/ArtiganoSentinel-1.0.0-linux-arm64.tar.gz) |
+| macOS Intel / Apple Silicon | Python | [Intel ZIP](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.0/ArtiganoSentinel-1.0.0-macos-x64.zip) · [Apple Silicon ZIP](https://github.com/valizadanariman/artigano-sentinel/releases/download/v1.0.0/ArtiganoSentinel-1.0.0-macos-arm64.zip) |
 | Android, iOS, iPadOS | Not officially supported | No native mobile release |
 
-Release workflows target five GitHub-hosted architectures. Portable launchers are built only when the workflow runs successfully. No native mobile build, code signing or macOS notarization is included. Linux binaries built on Ubuntu may not run on older distributions or musl-based systems; use source mode. The UI is browser-based, not a native desktop GUI. It does not need an external web server or Internet once dependencies are installed.
+The [v1.0.0 release](https://github.com/valizadanariman/artigano-sentinel/releases/tag/v1.0.0) includes portable launchers for five GitHub-hosted OS/architecture targets. No native mobile build, code signing or macOS notarization is included. Linux binaries built on Ubuntu may not run on older distributions or musl-based systems; use source mode. The UI is browser-based, not a native desktop GUI. It does not need an external web server or Internet once dependencies are installed.
 
 ## Detection rules
 
@@ -78,7 +78,7 @@ python scripts/build.py
 python scripts/smoke_binary.py
 ```
 
-On Linux, Playwright may need `python -m playwright install --with-deps chromium`. All 16 engine/API tests, the live Chromium UI smoke test and the Windows x64 packaged-launcher smoke test passed locally on Windows 10 / Python 3.12. GitHub CI and the Linux/macOS build matrix have not run yet; the release workflow builds and smoke-tests five OS/architecture targets before publishing. OS-specific log exports remain unverified on native hosts.
+On Linux, Playwright may need `python -m playwright install --with-deps chromium`. All 16 engine/API tests and the live Chromium UI smoke test passed locally on Windows 10 / Python 3.12. GitHub CI passed on Linux, Windows and macOS; all five tagged release builds and packaged smoke tests passed before v1.0.0 was published. OS-specific log exports remain unverified on native hosts.
 
 ## Safety and privacy
 

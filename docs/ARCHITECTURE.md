@@ -21,4 +21,4 @@ This is a single local analyst architecture. The session token helps protect aga
 
 ## Validation status
 
-All 16 engine/API tests, the live Chromium UI smoke test and the Windows x64 packaged-launcher smoke test passed locally on Windows 10 / Python 3.12. Preview images are produced from the actual UI code using an isolated summary data fixture from the actual synthetic test database. GitHub CI and the Linux/macOS portable build matrix have not run yet. OS-specific log exports, macOS signing and notarization have not been validated or performed.
+All 16 engine/API tests, the live Chromium UI smoke test and the Windows x64 packaged-launcher smoke test passed locally on Windows 10 / Python 3.12. GitHub CI passed on Linux, Windows and macOS. The tagged release workflow built and smoke-tested all five portable OS/architecture assets before publishing v1.0.0. Preview images are produced from the actual UI code using an isolated summary data fixture from the actual synthetic test database. OS-specific log exports, macOS signing and notarization have not been validated or performed.
